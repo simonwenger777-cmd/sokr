@@ -83,6 +83,24 @@
     font-family: ui-monospace, "Cascadia Mono", "Segoe UI Mono", monospace;
     white-space: pre-wrap;
   }
+  .out.is-loading { min-height: 2.7rem; }
+  .out.is-loading::before {
+    content: "";
+    display: block;
+    width: 5.5rem;
+    height: 1px;
+    margin: .7rem 0 .15rem;
+    background: linear-gradient(90deg, transparent, #fff, transparent);
+    background-size: 220% 100%;
+    animation: reveal-line 1.05s cubic-bezier(.4, 0, .2, 1) infinite;
+  }
+  @keyframes reveal-line {
+    from { background-position: 120% 0; }
+    to { background-position: -120% 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .out.is-loading::before { animation: none; opacity: .85; }
+  }
   .msg { margin: .7rem 0 0; min-height: 1.2em; }
   .msg.bad { color: var(--red); }
   .msg.ok { color: var(--ok); }
@@ -186,6 +204,27 @@ function extractPacked(input) {
   return text;
 }
 
+function beginReveal(el) {
+  el.hidden = false;
+  el.classList.add("is-loading");
+  el.textContent = "";
+  el.setAttribute("aria-busy", "true");
+}
+
+function endReveal(el, text) {
+  el.classList.remove("is-loading");
+  el.removeAttribute("aria-busy");
+  el.hidden = false;
+  el.textContent = text;
+}
+
+function cancelReveal(el) {
+  el.classList.remove("is-loading");
+  el.removeAttribute("aria-busy");
+  el.textContent = "";
+  el.hidden = true;
+}
+
 function showShort(url, sourceLength) {
   lastPacked = url;
   lastLink = url;
@@ -246,14 +285,16 @@ $("do-unfold").onclick = async () => {
   const btn = $("do-unfold");
   btn.disabled = true;
   setMsg($("maker-msg"), "", "");
+  const line = $("line");
+  $("sizes").hidden = true;
+  $("after").hidden = true;
+  beginReveal(line);
   try {
     const packed = extractPacked(raw.value);
     if (!packed) throw new Error("Вставьте ссылку или свёрнутую строку");
     const code = codeFrom(packed);
     const text = code ? await fetchPayload(code) : await unfold(packed);
-    const line = $("line");
-    line.hidden = false;
-    line.textContent = text;
+    endReveal(line, text);
     $("sizes").hidden = false;
     $("sizes").textContent = "Развернулось в " + text.length + " знаков.";
     $("after").hidden = false;
@@ -262,6 +303,7 @@ $("do-unfold").onclick = async () => {
     $("copy-link").hidden = true;
     setMsg($("maker-msg"), "Готово.", "ok");
   } catch (err) {
+    cancelReveal(line);
     setMsg($("maker-msg"), err.message || "не удалось развернуть", "bad");
   } finally {
     btn.disabled = false;
@@ -294,11 +336,13 @@ async function openReady() {
   if (!code && !packed) return;
   $("maker").hidden = true;
   $("buyer").hidden = false;
+  const slot = $("buyer-data");
+  beginReveal(slot);
   try {
     buyerText = code ? await fetchPayload(code) : await unfold(packed);
-    $("buyer-data").textContent = buyerText;
+    endReveal(slot, buyerText);
   } catch (err) {
-    $("buyer-data").textContent = "";
+    cancelReveal(slot);
     setMsg($("buyer-msg"), err.message || "не удалось развернуть", "bad");
   }
 }
