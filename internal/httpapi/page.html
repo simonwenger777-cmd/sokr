@@ -4,20 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#efe7d6">
+<meta name="theme-color" content="#000">
 <title>Сокращатель</title>
 <script>if(location.hostname.endsWith("github.io")){var rest=location.pathname.split("/").filter(Boolean).slice(1).join("/");location.replace("https://sokr.onrender.com/"+(rest?rest:"")+location.search+location.hash);}</script>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect fill='%23d23b2a' width='32' height='32' rx='6'/%3E%3Cpath fill='white' d='M8 11h16v2.2H8zm0 5h12v2.2H8zm0 5h9v2.2H8z'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect fill='%23000' stroke='white' stroke-width='2' width='30' height='30' x='1' y='1' rx='6'/%3E%3Cpath fill='white' d='M8 11h16v2.2H8zm0 5h12v2.2H8zm0 5h9v2.2H8z'/%3E%3C/svg%3E">
 <style>
   :root {
-    --bg: #efe7d6;
-    --ink: #1a1714;
-    --card: #fbf6ec;
-    --line: #d9cdb6;
-    --red: #d23b2a;
-    --red-ink: #fff8f4;
-    --ok: #1d6b43;
-    --muted: #6e655b;
+    --bg: #000;
+    --ink: #f5f5f5;
+    --card: #111;
+    --line: #3a3a3a;
+    --red: #f5f5f5;
+    --red-ink: #000;
+    --ok: #f5f5f5;
+    --muted: #a3a3a3;
   }
   * { box-sizing: border-box; }
   [hidden] { display: none !important; }
@@ -25,9 +25,7 @@
     margin: 0;
     min-height: 100vh;
     color: var(--ink);
-    background:
-      radial-gradient(900px 420px at 0% -10%, #fff 0%, transparent 55%),
-      var(--bg);
+    background: var(--bg);
     font: 16px/1.45 "Segoe UI", system-ui, sans-serif;
   }
   main { max-width: 40rem; margin: 0 auto; padding: 1.4rem 1.1rem 3rem; }
@@ -58,7 +56,7 @@
     min-height: 9rem;
     padding: .7rem .75rem;
     color: var(--ink);
-    background: #fff;
+    background: #000;
     border: 1px solid var(--line);
     font: inherit;
     resize: vertical;
@@ -80,7 +78,7 @@
     margin: .8rem 0 0;
     padding: .8rem;
     overflow-wrap: anywhere;
-    background: #fff;
+    background: #000;
     border: 1px dashed var(--ink);
     font-family: ui-monospace, "Cascadia Mono", "Segoe UI Mono", monospace;
     white-space: pre-wrap;
